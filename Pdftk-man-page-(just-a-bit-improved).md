@@ -9,7 +9,7 @@ pdftk < input PDF files | - | PROMPT >
 [ input_pw < input PDF owner passwords | PROMPT > ]
 [ < operation > < operation arguments > ]
 [ output < output filename | - | PROMPT > ]
-[ options < ... > ]
+[ < options ... > ]
 
 **Note :** But it could be useful to understand the core of the processing. Some feature cannot be implemented in this gem. I'm speaking about interactive feature, **no PROMPT will be provided, and `pdftk` will always run in silent mode.**
 
