@@ -63,6 +63,7 @@ Radio Buttons Only:
 * 26. *RadiosInUnison* (PDF 1.5) - If set a group of radio buttons within a radio button field that use the same value for the on state will turn on and off in unison; that is if one is checked, they are all checked. If clear, the buttons are mutually exclusive (the same behavior as HTML radio buttons).
 
 _NOTE:_ I know there is no logic in the numbers, but they refer to a bit position in the FieldFlag attribute.
+
 _NOTE2:_ Look at bit position 26, both text field and radio buttons use this same bit for different purposes, not sure why, this is the only bit position that is shared by any fields.
 
 ## What else ?
