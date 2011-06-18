@@ -76,8 +76,8 @@ All operation supported by pdftk should be supported here, for now, some are not
 
 ````
 nil => nil                                  # no operation.
-:cat => []                                  # *.pdf wildcards not supported for now, also blank options for full file cat not supported (must pass :pdf inputs)
-:shuffle => []                              # *.pdf wildcards not supported for now, also blank options for full file cat not supported (must pass :pdf inputs)
+:cat => [Hash/Range]                                  # *.pdf wildcards not supported for now, also blank options for full file cat not supported (must pass :pdf inputs)
+:shuffle => [Hash/Range]                              # *.pdf wildcards not supported for now, also blank options for full file cat not supported (must pass :pdf inputs)
 :burst => nil
 :generate_fdf => nil
 :fill_form => String || File || StringIO || Tempfile
@@ -96,11 +96,22 @@ nil => nil                                  # no operation.
 ````
 Here keys are operations supported by pdftk (and the gem), and values are expected arguments.
 
-`nil` means no argument are expected (you should use the second form).
+* `nil` means no argument are expected (you should use the second form).
 
-`String || File || StringIO || Tempfile` any of these input objects is expected (as for :input).
+* `String || File || StringIO || Tempfile` any of these input objects is expected (as for :input).
 
-`[...]` an array of something is expected.
+* `[...]` an array of something is expected.
+
+* `[Hash/Range]` are array of ranges written as hashes (?!). better check an exemple !
+
+````
+[
+{:start => 1, :end => 'end', :pdf => 'a.pdf'},
+{:pdf => 'b.pdf', :start => 12, :end => 16, :orientation => 'E', :pages => 'even'}
+]
+````
+Don't forget to provide the same filenames in the :input part (I now it is boring, but the wrapper, make it easier)
+
 
 As we respect the pdftk terms, you should watch the [[Pdftk man page (just a bit improved)]] for more information.
 
@@ -137,3 +148,16 @@ For example
 :options => {:owner_pw => 'foo', :encrypt  => :'128bit', :keep_id  => :first}
 :options => {:owner_pw => 'foo', :encrypt  => :'128bit', :keep_id  => :first, :allow  => ['Printing', 'DegradedPrinting', 'ModifyContents']}
 ````
+
+### Gimme full examples !
+You can just check the specs for more examples, here is copy/paste of one of them :
+
+````
+@pdftk.set_cmd(:input => {'a.pdf' => 'foo', 'b.pdf' => 'bar', 'c.pdf' => nil}, :operation => {:fill_form => @stringio}, :output => @file_object,:options => { :flatten => false, :owner_pw => 'bar', :user_pw => 'baz', :encrypt  => :'40bit'})
+````
+
+## Anything else ?
+Yes, some instance methods could be usefull.
+
+As not all version of pdftk support all the features we add three methods
+`pdftk_version` & `xfdf_support?` & `utf8_support?`
