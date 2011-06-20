@@ -102,7 +102,7 @@ Here keys are operations supported by pdftk (and the gem), and values are expect
 
 * `[...]` an array of something is expected.
 
-* `[Hash/Range]` are array of ranges written as hashes (?!). better check an exemple !
+* `[Hash/Range]` are array of ranges written as hashes (?!). better check an example !
 
 ````
 [
@@ -110,7 +110,7 @@ Here keys are operations supported by pdftk (and the gem), and values are expect
 {:pdf => 'b.pdf', :start => 12, :end => 16, :orientation => 'E', :pages => 'even'}
 ]
 ````
-Don't forget to provide the same filenames in the :input part (I now it is boring, but the wrapper, make it easier)
+Don't forget to provide the same filenames in the :input part (I know it is boring, but the wrapper, make it easier)
 
 
 As we respect the pdftk terms, you should watch the [[Pdftk man page (just a bit improved)]] for more information.
@@ -120,12 +120,12 @@ As inputs can use _path to files_ or _stdin_ data stream, you should take care t
 ### :output
 it could be any of `NilClass || String || File || StringIO || Tempfile`
 if no output is specified (or set to nil), the result will be routed to stdout and returned by the `pdftk` method
-_Here we do net set any password_ keep reading to understand.
+_Here we do not set any password_ keep reading to understand.
 
 ````
-:operation => nil
-:operation => 'path/to/target.pdf
-:operation => StringIO.new
+:output => nil
+:output => 'path/to/target.pdf
+:output => StringIO.new
 ````
 
 ### :options
