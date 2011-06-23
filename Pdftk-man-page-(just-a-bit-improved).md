@@ -34,22 +34,22 @@ Most pdftk features require that encrypted input PDF are accompanied by the ~own
 If this optional argument is omitted, then pdftk runs in ’filter’ mode. Filter mode takes only one PDF input and creates a new PDF after applying all of the output options, like encryption and compression.
 Available operations are: 
 
-* `cat` _(not yet implemented)_
-* `shuffle` _(not yet implemented)_
-* `burst` _(coming soon)_
-* `generate_fdf` _(this operation doesn't always provide readable FDF, we support this feature by our means)_
+* `cat` _(partially supported)_
+* `shuffle` _(partially supported)_
+* `burst` _(fully supported)_
+* `generate_fdf` _(fully supported)_ _(this operation doesn't always provide readable FDF, we support this feature by our means)_
 * `fill_form` _(fully supported)_
-* `background` _(coming soon)_
-* `multibackground` _(coming soon)_
-* `stamp` _(coming soon)_
-* `multistamp` _(coming soon)_
-* `dump_data` _(coming soon)_
-* `dump_data_utf8` _(coming soon)_
-* `dump_data_fields` (fully supported)
-* `dump_data_fields_utf8` _(coming soon)_
-* `update_info` _(coming soon)_
-* `update_info_utf8` _(coming soon)_
-* `attach_files` _(partially coming soon)_
+* `background` _(fully supported)_
+* `multibackground` _(fully supported)_
+* `stamp` _(fully supported)_
+* `multistamp` _(fully supported)_
+* `dump_data` _(fully supported)_
+* `dump_data_utf8` _(fully supported)_
+* `dump_data_fields` _(fully supported)_
+* `dump_data_fields_utf8` _(fully supported)_
+* `update_info` _(fully supported)_
+* `update_info_utf8` _(fully supported)_
+* `attach_files` _(partially supported)_
 * `unpack_files` _(coming soon)_
 
 Some operations take additional arguments, described below.
