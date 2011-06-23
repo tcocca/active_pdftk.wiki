@@ -50,7 +50,7 @@ Available operations are:
 * `update_info` _(fully supported)_
 * `update_info_utf8` _(fully supported)_
 * `attach_files` _(partially supported)_
-* `unpack_files` _(coming soon)_
+* `unpack_files` _(fully supported)_
 
 Some operations take additional arguments, described below.
 
