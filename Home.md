@@ -1,4 +1,4 @@
-Welcome to the pdftk_forms wiki!
+Welcome to the ActivePdftk wiki!
 
 Check our quick tour :
 
