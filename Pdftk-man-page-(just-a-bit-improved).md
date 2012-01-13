@@ -141,7 +141,7 @@ Same as dump_data excepct that the output is encoded as UTF-8.
 Reads a single, input PDF file and reports form field statistics to the given output filename or (if no output is given) to stdout. Non-ASCII characters are encoded as XML numerical entities. Does not create a new PDF.
 
 ### dump_data_fields_utf8
-Same as dump_data_fields excepct that the output is encoded as UTF-8.
+Same as dump_data_fields except that the output is encoded as UTF-8.
 
 ### update_info < info data filename | - | PROMPT >
 Changes the metadata stored in a single PDF’s Info dictionary to match the input data file. The input data file uses the same syntax as the output from dump_data. Non-ASCII characters should be encoded as XML numerical entities. This does not change the metadata stored in the PDF’s XMP stream, if it has one. For example:
