@@ -175,6 +175,20 @@ The output PDF filename can’t be set to the name of an input filename. Use - t
 
 ### [ encrypt_40bit | encrypt_128bit ]
 If an output PDF user or owner password is given, output PDF encryption strength defaults to 128 bits. This can be overridden by specifying encrypt_40bit.
+
+Encrypt a PDF using 128-bit strength (the default), withhold all permissions (the default)
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foopass
+
+Same as above, except password baz must also be used to open output PDF
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz
+
+Same as above, except printing is allowed (once the PDF is open)
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz allow printing
+
+
 ### [ allow < permissions > ]
 Permissions are applied to the output PDF only if an encryption strength is specified or an owner or user password is given. If permissions are not specified, they default to ’none,’ which means all of the following features are disabled.
 The permissions section can include one or more of the following features:
@@ -213,19 +227,6 @@ By default, pdftk runs quietly. Append verbose to the end and it will speak up.
 <strike>Depending on the compile-time settings (see ASK_ABOUT_WARNINGS), pdftk might prompt you for further input when it encounters a problem, such as a bad password. Override this default behavior by adding dont_ask (so pdftk won’t ask you what to do) or do_ask (so pdftk will ask you what to do).
 When running in dont_ask mode, pdftk will over-write files with its output without notice.</strike>
 
-### decrypt or encrypt a pdf
-decrypt a pdf
+### [ decrypt ]
 
 pdftk secured.pdf input_pw foopass output unsecured.pdf
-
-Encrypt a PDF using 128-bit strength (the default), withhold all permissions (the default)
-
-    pdftk 1.pdf output 1.128.pdf owner_pw foopass
-
-Same as above, except password baz must also be used to open output PDF
-
-    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz
-
-Same as above, except printing is allowed (once the PDF is open)
-
-    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz allow printing
