@@ -16,14 +16,20 @@ pdftk < input PDF files | - | PROMPT >
 ## Inputs
 
 A list of the input PDF files. If you plan to combine these PDFs (without using handles) then list files in the order you want them combined. Use - to pass a single PDF into pdftk via stdin. Input files can be associated with handles, where a handle is a single, upper-case letter:
+
 < input PDF handle >=< input PDF filename >
+
 Handles are often omitted. They are useful when specifying PDF passwords or page ranges, later.
 For example: A=input1.pdf B=input2.pdf
+
 [ input_pw < input PDF owner passwords | PROMPT > ]
+
 Input PDF owner passwords, if necessary, are associated with files by using their handles:
 < input PDF handle >=< input PDF file owner password >
+
 If handles are not given, then passwords are associated with input files by order.
 Most pdftk features require that encrypted input PDF are accompanied by the ~owner~ password. If the input PDF has no owner password, then the user password must be given, instead. If the input PDF has no passwords, then no password should be given.
+
 <strike>When running in do_ask mode, pdftk will prompt you for a password if the supplied password is incorrect or none was given.</strike>
 
  **Note :** If the input file is replaced by the hyphen `-` then the tool will wait for stdin input. That is what we use to work on File, Tempfile, StringIO objects. It explains one of the most important limitation of `pdftk`. We can use use only one stream at a time (one for each input and output).
@@ -206,3 +212,20 @@ By default, pdftk runs quietly. Append verbose to the end and it will speak up.
 ### [ dont_ask | do_ask ]
 <strike>Depending on the compile-time settings (see ASK_ABOUT_WARNINGS), pdftk might prompt you for further input when it encounters a problem, such as a bad password. Override this default behavior by adding dont_ask (so pdftk won’t ask you what to do) or do_ask (so pdftk will ask you what to do).
 When running in dont_ask mode, pdftk will over-write files with its output without notice.</strike>
+
+### decrypt or encrypt a pdf
+decrypt a pdf
+
+pdftk secured.pdf input_pw foopass output unsecured.pdf
+
+Encrypt a PDF using 128-bit strength (the default), withhold all permissions (the default)
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foopass
+
+Same as above, except password baz must also be used to open output PDF
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz
+
+Same as above, except printing is allowed (once the PDF is open)
+
+    pdftk 1.pdf output 1.128.pdf owner_pw foo user_pw baz allow printing
